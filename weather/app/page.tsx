@@ -8,9 +8,19 @@ import Spinner from '../components/Spinner'
 
 export default function Home() { 
 
+  interface WeatherData {
+  main?: {
+    temp?: number;
+    feels_like?: number;
+    humidity?: number;
+  };
+  weather?: { main?: string; icon?: string }[];
+  wind?: { speed?: number };
+  name?: string;
+}
+
   const [city, setCity] = useState('');
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [weather, setWeather] = useState<any>({});
+  const [weather, setWeather] = useState<WeatherData>({});
   const [loading, setLoading] = useState(false);
   
   const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=imperial&appid=${process.env.NEXT_PUBLIC_WEATHER_KEY}&units=metric
