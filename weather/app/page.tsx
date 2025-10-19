@@ -1,19 +1,15 @@
 'use client'
 
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
 import axios from "axios";
 import { useState } from "react";
 import { Search } from 'lucide-react'
-import bgimage from '../public/images/image.png'
 import Weather from '../components/Weather'
 import Spinner from '../components/Spinner'
 
 export default function Home() { 
 
   const [city, setCity] = useState('');
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [weather, setWeather] = useState<any>({});
   const [loading, setLoading] = useState(false);
   
@@ -58,5 +54,4 @@ export default function Home() {
     </div>
   );
   }
- 
 }
